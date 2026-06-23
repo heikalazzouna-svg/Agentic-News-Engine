@@ -1,0 +1,40 @@
+databases:
+  - name: ai-news-db
+    databaseName: ai_news_aggregator
+    user: postgres
+    plan: free
+
+services:
+  - type: cron
+    name: ai-news-cron
+    env: python
+    schedule: "0 8 * * *" # Runs every day at 8:00 AM UTC
+    buildCommand: "pip install uv && uv sync"
+    startCommand: "uv run python app/database/create_tables.py && uv run python main.py"
+    envVars:
+      - key: POSTGRES_DB
+        fromDatabase:
+          name: ai-news-db
+          property: database
+      - key: POSTGRES_USER
+        fromDatabase:
+          name: ai-news-db
+          property: user
+      - key: POSTGRES_PASSWORD
+        fromDatabase:
+          name: ai-news-db
+          property: password
+      - key: POSTGRES_HOST
+        fromDatabase:
+          name: ai-news-db
+          property: host
+      - key: POSTGRES_PORT
+        fromDatabase:
+          name: ai-news-db
+          property: port
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: MY_EMAIL
+        sync: false
+      - key: APP_PASSWORD
+        sync: false
