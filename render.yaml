@@ -1,7 +1,7 @@
 databases:
   - name: ai-news-db
     databaseName: ai_news_aggregator
-    user: postgres
+    user: ainewsuser
     plan: free
 
 services:
