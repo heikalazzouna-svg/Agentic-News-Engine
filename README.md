@@ -1,50 +1,66 @@
-# Agentic News Engine - Live Build Repository
+# 🚀 Agentic News Engine
 
-This repository accompanies my 3-hour live coding session where I build a complete AI-powered news aggregator from scratch. This is a **private repository** containing valuable implementation details and deployment strategies used in production environments.
+**Agentic News Engine** is a fully automated, AI-driven news curation pipeline built specifically for my personal research and interests. It autonomously pulls the latest updates from top AI sources, ranks them based on my preferences, and delivers a highly personalized daily email digest.
 
-## Project Structure
+## ✨ Features
 
-This project is organized across three branches, each corresponding to a different phase of the build:
+- **Automated Scraping:** Automatically pulls the latest content from YouTube channels, Google AI Blog, and Anthropic.
+- **AI Summarization & Ranking:** Uses Google's **Gemini 2.0-flash** to summarize articles and rank them by relevance to my specific interests.
+- **Rate-Limit Protection:** Built-in intelligent pauses to respect API free-tier constraints.
+- **Serverless Automation:** Runs 100% for free in the cloud using **GitHub Actions** on a daily cron schedule.
+- **Cloud Database:** Stores processed digests securely in a **Neon PostgreSQL** database.
+- **Daily Email Digest:** Delivers a beautifully formatted, AI-curated newsletter straight to my inbox every morning.
 
-- **`master`** - Part 1: Local setup and core functionality
-- **`deployment`** - Part 2: Deployment configuration and infrastructure
-- **`deployment-final`** - Part 3: Final optimizations and production-ready changes
+## 🛠️ Tech Stack
 
-Each branch serves as an intermediate checkpoint, allowing you to reference the exact state of the codebase at any point during the video.
+- **Language:** Python 3.12+
+- **AI Agent:** Google Gemini 2.0-flash (via `google-genai`)
+- **Database:** PostgreSQL (hosted on [Neon.tech](https://neon.tech/))
+- **Deployment:** GitHub Actions (CI/CD Cron Jobs)
+- **Package Manager:** `uv`
+- **Email:** smtplib (Gmail integration)
 
-## How This Video Works
+## ⚙️ How It Works
 
-This is a **live coding build**, not a traditional step-by-step tutorial. Here's what to expect:
+1. **GitHub Actions** wakes up automatically at 8:00 AM UTC every day.
+2. The `main.py` script connects to the **Neon PostgreSQL** database to check what has already been processed.
+3. The scrapers check for new videos/articles.
+4. **Gemini 2.0-flash** processes new content, generating summaries and scoring each piece's relevance to the `user_profile`.
+5. The system constructs a personalized greeting and compiles the top 10 articles into an HTML/Markdown email.
+6. The email is sent to my inbox!
 
-- **Fast-paced development** - I code at my natural pace, leveraging AI tools extensively
-- **AI-assisted workflow** - You won't see every code snippet or file generation in real-time
-- **Real-world approach** - This condenses 20-40 hours of learning into a single session
-- **Not cookie-cutter** - Unlike structured tutorials, this reflects how coding actually happens in practice
+## 🚀 Setup & Installation (For Local Testing)
 
-## How to Follow Along
+1. Clone the repository and install dependencies using `uv`:
+   ```bash
+   uv sync
+   ```
 
-### Recommended Approach (Maximum Learning)
+2. Create a `.env` file in the root directory and add your credentials (use `app/example.env` as a template):
+   ```env
+   DATABASE_URL=postgresql://your_user:your_pass@your_host/your_db
+   GOOGLE_API_KEY=your_gemini_api_key
+   MY_EMAIL=your_gmail_address
+   APP_PASSWORD=your_gmail_app_password
+   ```
 
-1. **Clone this repository** before starting the video
-2. **Keep a local copy ready** on your system as you code along
-3. **Use intermediate checkpoints** - When I make major updates or run tests, pause and:
-   - Reference the corresponding branch in this repository
-   - Copy relevant code snippets into your project
-   - Use AI coding assistants to help you reach the same checkpoint
-4. **Iterate step-by-step** - Don't rush ahead. Ensure each phase works before moving forward
-5. **Expect confusion** - Some parts will move fast and may not be immediately clear. This is where real learning happens
+3. Initialize the database tables:
+   ```bash
+   uv run python app/database/create_tables.py
+   ```
 
-### Alternative Approach (Not Recommended)
+4. Run the pipeline manually:
+   ```bash
+   uv run python main.py
+   ```
 
-You can skip ahead to the `deployment-final` branch and try to get everything working, but you'll miss the iterative problem-solving process that makes this valuable.
+## ☁️ Cloud Deployment
 
-## Why This Approach?
-
-Traditional tutorials show you the "right way" to do things. This video shows you the **real way** - with AI assistance, rapid iteration, debugging, and adapting on the fly. By following along and hitting the same checkpoints, you'll:
-
-- Learn how to effectively leverage AI coding tools
-- Understand the thought process behind architectural decisions
-- Experience real-world development workflows
-- Build muscle memory through hands-on practice
-
-**The most valuable learning happens when you struggle, reference the code, and push through to the next checkpoint.**
+This project is configured to run automatically via GitHub Actions.
+To set this up on a fork:
+1. Add the following secrets to your GitHub Repository (**Settings > Secrets and variables > Actions**):
+   - `DATABASE_URL`
+   - `GOOGLE_API_KEY`
+   - `MY_EMAIL`
+   - `APP_PASSWORD`
+2. Enable the workflow in the **Actions** tab.
